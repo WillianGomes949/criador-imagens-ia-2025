@@ -35,19 +35,18 @@ export default function ImageGenerator() {
     const newImages: Image[] = [];
 
     for (let i = 0; i < MAX_IMAGES; i++) {
-      const randomNumber = getRandomNumber(1, 10000);
-      const fullPrompt = `${prompt} ${randomNumber}`;
-
       try {
         const response = await fetch(
-          "https://api-inference.huggingface.co/models/prompthero/openjourney-v4",
+          "https://router.huggingface.co/replicate/v1/predictions",
           {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               Authorization: `Bearer ${API_KEY}`,
             },
-            body: JSON.stringify({ inputs: fullPrompt }),
+            body: JSON.stringify({
+              inputs: prompt,
+            }),
           }
         );
 
@@ -109,17 +108,17 @@ export default function ImageGenerator() {
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="Digite aqui seu prompt..."
             onKeyDown={(e) => e.key === "Enter" && generateImages()}
-            className="justify-center w-full rounded-md outline-none p-2 bg-transparent text-gray-600 border border-gray-700 transition-all duration-300 hover:border-purple-700 focus:border-purple-700 m-0"
+            className="justify-center w-full rounded-md outline-none p-2 bg-transparent text-gray-200 border border-gray-700 transition-all duration-300 hover:border-purple-700 focus:border-purple-700 m-0"
           />
           <button
             onClick={generateImages}
             disabled={loading}
             className={`w-auto px-4 py-2 rounded-md font-semibold text-white transition-colors duration-200 border border-gray-700
-                        ${
-                          loading
-                            ? "bg-slate-800 cursor-not-allowed"
-                            : " bg-slate-900 hover:bg-purple-900"
-                        }`}
+                         ${
+                           loading
+                             ? "bg-slate-800 cursor-not-allowed"
+                             : "bg-slate-900 hover:bg-purple-900"
+                         }`}
           >
             {loading ? "Gerando..." : "Gerar"}
           </button>
@@ -127,7 +126,7 @@ export default function ImageGenerator() {
 
         {error && (
           <div
-            className="mt-4 p-4 text-sm text-red-700 bg-red-100 rounded-lg"
+            className="mt-4 p-4 text-sm font-semibold text-orange-700 bg-gray-200 rounded-lg text-center"
             role="alert"
           >
             {error}
