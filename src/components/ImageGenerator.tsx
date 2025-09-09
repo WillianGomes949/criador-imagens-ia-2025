@@ -46,7 +46,7 @@ export default function ImageGenerator() {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              Authorization: `Bearer ${API_KEY}`,
+            //   Authorization: `Bearer ${API_KEY}`,
             },
             body: JSON.stringify({ inputs: fullPrompt }),
           }
