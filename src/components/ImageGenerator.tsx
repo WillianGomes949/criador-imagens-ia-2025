@@ -4,9 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 
 // NOTE: Please replace this with your actual API key
-const API_KEY = "null";
+const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 const MAX_IMAGES = 4;
-
 interface Image {
   url: string;
   alt: string;
