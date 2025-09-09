@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 
 // NOTE: Please replace this with your actual API key
-//const API_KEY = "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";
+const API_KEY = "null";
 const MAX_IMAGES = 4;
 
 interface Image {
@@ -46,7 +46,7 @@ export default function ImageGenerator() {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-            //   Authorization: `Bearer ${API_KEY}`,
+              Authorization: `Bearer ${API_KEY}`,
             },
             body: JSON.stringify({ inputs: fullPrompt }),
           }
